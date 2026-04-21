@@ -1,35 +1,25 @@
-import java.util.Random;
+import java.util.Scanner;
 
 public class TicTacToeBoard {
 
-    public static void main(String[] args) {
+    public static int getSlotInput() {
+        Scanner sc = new Scanner(System.in);
+        int slot;
 
-        // Step 1: Create Random object
-        Random rand = new Random();
+        while (true) {
+            System.out.print("Enter a slot number (1-9): ");
+            slot = sc.nextInt();
 
-        // Step 2: Generate random number (0 or 1)
-        int toss = rand.nextInt(2);
-
-        // Step 3: Game state variables
-        String currentPlayer;
-        char player1Symbol;
-        char player2Symbol;
-
-        // Step 4: Conditional logic based on toss
-        if (toss == 0) {
-            currentPlayer = "Player 1";
-            player1Symbol = 'X';
-            player2Symbol = 'O';
-        } else {
-            currentPlayer = "Player 2";
-            player1Symbol = 'O';
-            player2Symbol = 'X';
+            if (slot >= 1 && slot <= 9) {
+                return slot;
+            } else {
+                System.out.println("Invalid input! Please enter between 1 and 9.");
+            }
         }
+    }
 
-        // Step 5: Display result
-        System.out.println("Toss Result:");
-        System.out.println(currentPlayer + " starts first!");
-        System.out.println("Player 1 Symbol: " + player1Symbol);
-        System.out.println("Player 2 Symbol: " + player2Symbol);
+    public static void main(String[] args) {
+        int choice = getSlotInput();
+        System.out.println("Valid slot selected: " + choice);
     }
 }
